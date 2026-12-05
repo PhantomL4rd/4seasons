@@ -40,7 +40,7 @@
 		"@sveltejs/adapter-cloudflare": "^8.0.2",
 		"@sveltekit-i18n/base": "^3.3.2",
 		"@tailwindcss/vite": "^4.3.3",
-		"bits-ui": "^2.19.3",
+		"bits-ui": "^2.22.0",
 		"clsx": "^2.1.1",
 		"colorjs.io": "^0.7.1",
 		"lucide-svelte": "^0.577.0",
