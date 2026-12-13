@@ -1,3 +1,12 @@
-# allow crawling everything by default
 User-agent: *
+Content-Signal: ai-train=no,ai-input=no
 Disallow:
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+User-agent: meta-externalfetcher
+Disallow: /

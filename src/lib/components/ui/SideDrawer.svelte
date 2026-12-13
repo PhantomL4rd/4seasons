@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Home, Info, Menu, MessageCircle, VenetianMask, X } from '@lucide/svelte';
+import { FileText, Home, Info, Menu, MessageCircle, VenetianMask, X } from '@lucide/svelte';
 import { Button } from '#lib/components/ui/button/index.js';
 import { t } from '#lib/translations/index.js';
 
@@ -45,7 +45,7 @@ function handleBackdropClick() {
 
 <!-- Drawer -->
 <div
-	class="fixed top-0 right-0 z-50 h-full w-64 bg-card text-card-foreground shadow-xl transition-transform duration-300 ease-out {isOpen ? 'translate-x-0' : 'translate-x-full'}"
+	class="fixed top-0 right-0 z-50 h-full w-64 overflow-y-auto bg-card text-card-foreground shadow-xl transition-transform duration-300 ease-out {isOpen ? 'translate-x-0' : 'translate-x-full'}"
 	role="dialog"
 	aria-modal="true"
 	aria-label={$t('common.aria.openMenu')}
@@ -86,6 +86,17 @@ function handleBackdropClick() {
 		>
 			<Home class="size-5" />
 			{$t('common.externalLinks.home')}
+		</a>
+
+		<a
+			href="https://pl4rd.com/terms"
+			target="_blank"
+			rel="noopener noreferrer"
+			onclick={close}
+			class="flex items-center gap-3 rounded-md px-3 py-3 text-sm hover:bg-accent transition-colors"
+		>
+			<FileText class="size-5" />
+			{$t('common.externalLinks.terms')}
 		</a>
 
 		<!-- プライバシーポリシー -->
