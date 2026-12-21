@@ -349,7 +349,7 @@ async function requestDiagnosis(
     generationConfig: {
       responseMimeType: 'application/json',
       responseSchema,
-      thinkingConfig: { thinkingLevel: 'medium' },
+      thinkingConfig: { thinkingLevel: 'high' },
     },
   };
 

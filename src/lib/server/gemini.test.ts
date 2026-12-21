@@ -174,7 +174,7 @@ describe('diagnoseWithGemini', () => {
     vi.restoreAllMocks();
   });
 
-  it('キャラクター画像の診断を Gemini Helium に依頼する', async () => {
+  it('キャラクター画像の診断を Gemini Helium に推論レベル high で依頼する', async () => {
     const fetchMock = vi.fn().mockResolvedValue(geminiApiResponse(validPayload()));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -184,6 +184,8 @@ describe('diagnoseWithGemini', () => {
       'https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent',
       expect.objectContaining({ method: 'POST' })
     );
+    const request = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(request.generationConfig.thinkingConfig.thinkingLevel).toBe('high');
   });
 
   it('スキーマ逸脱は1回だけリトライして復帰する', async () => {

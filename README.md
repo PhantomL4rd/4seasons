@@ -2,7 +2,7 @@
 
 ゲームキャラクターのスクリーンショットから肌と瞳の色を分析し、パーソナルカラーとおすすめの染料を提案します。
 
-`POST /api/diagnose` は画像入力と構造化出力に対応する [Gemini Helium](https://aistudio.google.com/docs/models/gemini-helium)（`gemini-helium`）を使用します。再試行を含む60秒の制限を考慮し、推論レベルは `medium` に設定しています。
+`POST /api/diagnose` は画像入力と構造化出力に対応する [Gemini Helium](https://aistudio.google.com/docs/models/gemini-helium)（`gemini-helium`）を使用します。推論レベルは `high`、タイムアウトは再試行を含めて60秒です。
 
 ## Developing
 
