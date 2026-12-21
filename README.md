@@ -56,3 +56,5 @@ TypeScript 7 の Svelte 型検査には ts-content-mapper を使います。翻�
 ## Cloudflare のビルドと配信
 
 `cloudflare.config.ts` は `wrangler.toml` から Worker 名、互換性設定、外部 Durable Object の参照を読み込みます。開発用の `GEMINI_API_KEY` は `.dev.vars` に設定してください。`bun run dev:cf` で Worker 上の画像生成を確認できます。
+
+本番は `bun run deploy` でビルドし、生成済みの Worker を `cf deploy --prebuilt --no-provision` で配信します。`bun run check:worker` では同じコマンドに `--dry-run` を付けて検証します。Wrangler はローカル実行と型生成に使います。
