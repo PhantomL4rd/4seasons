@@ -38,7 +38,7 @@
 		"wrangler": "^4.176.0"
 	},
 	"dependencies": {
-		"@sveltejs/adapter-cloudflare": "^8.0.2",
+		"@sveltejs/adapter-cloudflare": "^10.0.1",
 		"@sveltekit-i18n/base": "^3.5.1",
 		"@sveltekit-i18n/extension-stores": "^3.3.0",
 		"@tailwindcss/vite": "^4.3.5",
