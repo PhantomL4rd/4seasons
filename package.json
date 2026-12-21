@@ -9,6 +9,7 @@
 		"dev": "vite dev",
 		"dev:cf": "vite build && wrangler dev --port 8788",
 		"build": "vite build",
+		"check:worker": "vite build && wrangler deploy --dry-run",
 		"deploy": "vite build && wrangler deploy",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
@@ -20,6 +21,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
+		"@cloudflare/config": "1.3.0",
 		"@cloudflare/workers-types": "^4.20260702.1",
 		"@google/generative-ai": "^0.24.1",
 		"@internationalized/date": "^3.12.4",
@@ -30,6 +32,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@types/lz-string": "^1.5.0",
 		"@types/node": "^26.6.12",
+		"smol-toml": "^1.9.1",
 		"svelte": "^5.61.1",
 		"svelte-check": "^4.8.1",
 		"typescript": "^7.1.2",
@@ -38,7 +41,7 @@
 		"wrangler": "^4.176.0"
 	},
 	"dependencies": {
-		"@sveltejs/adapter-cloudflare": "^8.0.2",
+		"@sveltejs/adapter-cloudflare": "^10.0.1",
 		"@sveltekit-i18n/base": "^3.5.1",
 		"@sveltekit-i18n/extension-stores": "^3.3.0",
 		"@tailwindcss/vite": "^4.3.5",

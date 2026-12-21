@@ -23,11 +23,11 @@ bun run build
 
 You can preview the production build with `bun run preview`.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Run `bun run check:worker` to verify the Worker bundle and assets without deploying.
 
 ## Dependency security
 
-SvelteKit 3 requires Node.js 22.17+, TypeScript 6, Vite 8 and the corresponding Cloudflare adapter. Keep these packages compatible when updating the lockfile. Run `bun run check`, `bun run test` and `bun run build` after dependency changes.
+SvelteKit 3 requires Node.js 22.17+, TypeScript 7, Vite 8 and the corresponding Cloudflare adapter. Keep these packages compatible when updating the lockfile. Run `bun run check`, `bun run test` and `bun run build` after dependency changes.
 
 Dependency audits also cover transitive packages. Apply available compatible security patches; record unpatched packages and changes requiring a separate major migration rather than hiding audit results.
 
@@ -52,3 +52,7 @@ The audit still reports deepmerge (no published fix) and satori through workers-
 - 3リポジトリの取得スクリプトとテストは同じ仕様を保ち、変更時は合わせて更新してください。
 
 TypeScript 7 の Svelte 型検査には ts-content-mapper を使います。翻訳は sveltekit-i18n 3 の extension-stores で既存のストア API を維持します。
+
+## Cloudflare のビルドと配信
+
+`cloudflare.config.ts` は `wrangler.toml` から Worker 名、互換性設定、外部 Durable Object の参照を読み込みます。開発用の `GEMINI_API_KEY` は `.dev.vars` に設定してください。`bun run dev:cf` で Worker 上の画像生成を確認できます。
