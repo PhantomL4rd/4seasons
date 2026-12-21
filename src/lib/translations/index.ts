@@ -1,3 +1,4 @@
+import stores from '@sveltekit-i18n/extension-stores';
 import type { Config } from 'sveltekit-i18n';
 import i18n from 'sveltekit-i18n';
 
@@ -6,25 +7,25 @@ const config: Config = {
   loaders: [
     {
       locale: 'ja',
-      key: 'common',
+      namespace: 'common',
       loader: async () => (await import('./ja/common.json')).default,
     },
     {
       locale: 'ja',
-      key: 'dye',
+      namespace: 'dye',
       loader: async () => (await import('./ja/dye.json')).default,
     },
     {
       locale: 'en',
-      key: 'common',
+      namespace: 'common',
       loader: async () => (await import('./en/common.json')).default,
     },
     {
       locale: 'en',
-      key: 'dye',
+      namespace: 'dye',
       loader: async () => (await import('./en/dye.json')).default,
     },
   ],
 };
 
-export const { t, locale, locales, loading, loadTranslations } = new i18n(config);
+export const { t, locale, locales, loading, loadTranslations } = stores(new i18n(config));

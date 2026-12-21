@@ -50,3 +50,5 @@ The audit still reports deepmerge (no published fix) and satori through workers-
 - 新しい染料は `dye_xivapi_<Stain行ID>` として追加します。カテゴリはShadeから、metallicタグは英語名から生成します。入手元・Lodestoneリンク・vividタグはAPIから推測せず、必要に応じて対応表に追記してください。既存のカテゴリ・タグは維持します。
 - 季節別おすすめ・伝統色との対応など、編集方針を含む派生データの再生成は別作業です。
 - 3リポジトリの取得スクリプトとテストは同じ仕様を保ち、変更時は合わせて更新してください。
+
+TypeScript 7 の Svelte 型検査には ts-content-mapper を使います。翻訳は sveltekit-i18n 3 の extension-stores で既存のストア API を維持します。
