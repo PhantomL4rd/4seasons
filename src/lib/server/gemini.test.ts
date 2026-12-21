@@ -167,11 +167,23 @@ function geminiApiResponse(payload: unknown) {
   };
 }
 
-describe('diagnoseWithGemini のリトライ', () => {
+describe('diagnoseWithGemini', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  it('キャラクター画像の診断を Gemini Helium に依頼する', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(geminiApiResponse(validPayload()));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await diagnoseWithGemini('key', 'img', 'image/png');
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent',
+      expect.objectContaining({ method: 'POST' })
+    );
   });
 
   it('スキーマ逸脱は1回だけリトライして復帰する', async () => {
