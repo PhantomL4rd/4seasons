@@ -5,6 +5,8 @@ import { parse } from 'smol-toml';
 
 const config = parse(readFileSync('wrangler.toml', 'utf8')) as {
   name: string;
+  workers_dev: boolean;
+  preview_urls: boolean;
   compatibility_date: string;
   compatibility_flags: string[];
   durable_objects: { bindings: { script_name: string; class_name: string }[] };
@@ -19,6 +21,8 @@ export default defineConfig(({ mode }) => {
   return {
     worker: {
       name: config.name,
+      workersDev: config.workers_dev,
+      previewUrls: config.preview_urls,
       compatibilityDate: config.compatibility_date,
       compatibilityFlags: config.compatibility_flags,
       env: {
